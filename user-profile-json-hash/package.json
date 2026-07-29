@@ -1,0 +1,13 @@
+{
+    "name": "redis-learning-login-user-profile-json-hash",
+    "version": "1.0.0",
+    "private": true,
+    "type":"module",
+    "scripts": {
+        "dev": "node --watch src/index.js"
+    },
+    "dependencies": {
+        "ioredis": "^5.3.2",
+        "express": "^5.2.1"
+    }
+}
