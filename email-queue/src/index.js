@@ -15,14 +15,14 @@ app.post("/emails", async (req, res) => {
         body: req.body.body || "No Body",
     createdAt: new Date().toISOString()
     }
-    await redis.lpush(QUEUE_KEY, JSON.stringify(job));
+    await redis.rpush(QUEUE_KEY, JSON.stringify(job));
     res.json({queued: true, job});
 
 
 });
 
 app.get("/emails/process-one", async (req, res) => {
-    const rawJob = await redis.rpop(QUEUE_KEY);
+    const rawJob = await redis.lpop(QUEUE_KEY);
     if (!rawJob) {
         return res.json({processed: false, message: "No jobs in the queue"});
     }
